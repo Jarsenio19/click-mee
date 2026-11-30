@@ -3,28 +3,22 @@ import { useEffect } from 'react'
 
 const TenorEmbed = ({ postId, aspectRatio = '1' }) => {
   useEffect(() => {
-    const scriptId = 'tenor-embed-script'
+    const oldScript = document.getElementById('tenor-embed-script')
 
-    const initializeTenor = () => {
-      if (window.Tenor) {
-        window.Tenor.init()
-      }
+    if (oldScript) {
+      oldScript.remove()
     }
 
-    let script = document.getElementById(scriptId)
+    const script = document.createElement('script')
+    script.id = 'tenor-embed-script'
+    script.src = 'https://tenor.com/embed.js'
+    script.async = true
 
-    if (!script) {
-      script = document.createElement('script')
-      script.id = scriptId
-      script.src = 'https://tenor.com/embed.js'
-      script.async = true
-      script.onload = initializeTenor
-      document.body.appendChild(script)
-    } else {
-      initializeTenor()
+    document.body.appendChild(script)
+
+    return () => {
+      script.remove()
     }
-
-    return () => { }
   }, [postId])
 
   return (
@@ -35,7 +29,7 @@ const TenorEmbed = ({ postId, aspectRatio = '1' }) => {
       data-aspect-ratio={aspectRatio}
       data-width="100%"
     >
-      <a href={`https://tenor.com/view/${postId}`}>
+      <a href={`https://tenor.com/view/gif-${postId}`}>
         View GIF on Tenor
       </a>
     </div>
