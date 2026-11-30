@@ -1,0 +1,15 @@
+.container .tenor-gif-embed {
+  display: flex;
+  max-width: 250px;
+  width: 100%;
+}
+
+.container h1 {
+  font-size: 2rem;
+}
+
+@media (max-width: 480px) {
+  .container h1 {
+    font-size: 1.6rem;
+  }
+}
